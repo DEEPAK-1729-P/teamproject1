@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>College Medla</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,500;0,700;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0b1f3a;
+    --teal: #1aada3;
+    --gold: #f0c040;
+    --cream: #f7f3ec;
+    --muted: #8a9ab5;
+    --card-bg: #ffffff;
+    --border: #e4e8f0;
+    --sidebar-w: 240px;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ─── TOP NAV ─── */
+  header {
+    position: sticky; top:0; z-index:100;
+    background: var(--navy);
+    display: flex; align-items: center;
+    padding: 0 28px; height: 62px;
+    box-shadow: 0 2px 20px rgba(11,31,58,.35);
+  }
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.55rem; font-weight:700;
+    color: #fff; letter-spacing:-.5px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo span { color: var(--gold); }
+  .logo-dot {
+    width:8px; height:8px; border-radius:50%;
+    background: var(--teal); display:inline-block;
+  }
+  nav { margin-left: auto; display:flex; align-items:center; gap:6px; }
+  nav button {
+    background:none; border:none; cursor:pointer;
+    color: var(--muted); font-family:'DM Sans',sans-serif;
+    font-size:.88rem; padding:6px 14px; border-radius:8px;
+    transition: background .18s, color .18s;
+  }
+  nav button:hover, nav button.active {
+    background: rgba(255,255,255,.1); color:#fff;
+  }
+  .nav-avatar {
+    width:34px; height:34px; border-radius:50%;
+    background: var(--teal);
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-weight:600; font-size:.85rem;
+    cursor:pointer; margin-left:10px;
+    border: 2px solid rgba(255,255,255,.2);
+    transition: border-color .18s;
+  }
+  .nav-avatar:hover { border-color: var(--gold); }
+
+  /* ─── LAYOUT ─── */
+  .shell {
+    display: flex;
+    flex: 1;
+    max-width: 1280px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 28px 20px;
+    gap: 24px;
+  }
+
+  /* ─── SIDEBAR ─── */
+  aside {
+    width: var(--sidebar-w);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .profile-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 24px 20px;
+    border: 1px solid var(--border);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .profile-card::before {
+    content:'';
+    position:absolute; top:0; left:0; right:0; height:52px;
+    background: linear-gradient(135deg, var(--navy) 0%, #153560 100%);
+  }
+  .profile-avatar {
+    width:60px; height:60px; border-radius:50%;
+    background: linear-gradient(135deg, var(--teal), #0e8a82);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-size:1.4rem; color:#fff;
+    margin: 16px auto 12px;
+    position:relative; z-index:1;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 14px rgba(26,173,163,.35);
+  }
+  .profile-name {
+    font-family:'Fraunces',serif; font-size:1.05rem;
+    font-weight:500; margin-bottom:2px;
+  }
+  .profile-role {
+    font-size:.78rem; color:var(--muted); margin-bottom:14px;
+  }
+  .profile-stats {
+    display:flex; justify-content:space-around;
+    padding-top:14px; border-top:1px solid var(--border);
+  }
+  .stat { text-align:center; }
+  .stat-num {
+    font-family:'Fraunces',serif; font-size:1.1rem;
+    font-weight:600; color: var(--navy);
+  }
+  .stat-label { font-size:.7rem; color:var(--muted); margin-top:1px; }
+
+  .sidebar-nav {
+    background: var(--card-bg);
+    border-radius: 16px; border:1px solid var(--border);
+    overflow: hidden;
+  }
+  .snav-item {
+    display:flex; align-items:center; gap:12px;
+    padding:12px 18px; cursor:pointer;
+    font-size:.88rem; color: var(--navy);
+    border-left: 3px solid transparent;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .snav-item:hover { background:#f0f4ff; }
+  .snav-item.active {
+    background: #eaf7f6;
+    border-left-color: var(--teal);
+    color: var(--teal); font-weight:500;
+  }
+  .snav-icon { font-size:1.1rem; width:22px; text-align:center; }
+  .snav-badge {
+    margin-left:auto; background:var(--teal);
+    color:#fff; font-size:.68rem; font-weight:600;
+    padding:2px 7px; border-radius:20px;
+  }
+
+  /* ─── MAIN FEED ─── */
+  main { flex:1; display:flex; flex-direction:column; gap:18px; }
+
+  .composer {
+    background: var(--card-bg);
+    border-radius: 16px; border:1px solid var(--border);
+    padding: 18px 20px;
+    display:flex; flex-direction:column; gap:12px;
+  }
+  .composer-top { display:flex; gap:12px; align-items:flex-start; }
+  .comp-avatar {
+    width:40px; height:40px; border-radius:50%;
+    background: linear-gradient(135deg, var(--teal), #0e8a82);
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-weight:700; font-size:.85rem; flex-shrink:0;
+  }
+  .comp-input {
+    flex:1; border:1.5px solid var(--border); border-radius:10px;
+    padding:10px 14px; font-family:'DM Sans',sans-serif;
+    font-size:.9rem; resize:none; outline:none; color:var(--navy);
+    background: #fafbfe; min-height:56px;
+    transition: border-color .18s;
+  }
+  .comp-input:focus { border-color: var(--teal); }
+  .composer-actions { display:flex; gap:8px; justify-content:flex-end; }
+  .chip-btn {
+    display:flex; align-items:center; gap:6px;
+    background: #f0f4ff; border:none; border-radius:8px;
+    padding:7px 14px; cursor:pointer; font-size:.8rem;
+    color: var(--navy); font-family:'DM Sans',sans-serif;
+    transition: background .15s;
+  }
+  .chip-btn:hover { background: #dde6ff; }
+  .post-btn {
+    background: var(--teal); color:#fff; border:none;
+    border-radius:9px; padding:8px 22px; cursor:pointer;
+    font-family:'DM Sans',sans-serif; font-size:.88rem;
+    font-weight:500; margin-left:auto;
+    transition: background .18s, transform .1s;
+  }
+  .post-btn:hover { background:#159990; transform:translateY(-1px); }
+  .post-btn:active { transform:translateY(0); }
+
+  /* ─── POSTS ─── */
+  .post {
+    background: var(--card-bg); border-radius:16px;
+    border:1px solid var(--border); padding:20px;
+    transition: box-shadow .2s;
+    animation: fadeUp .4s ease both;
+  }
+  .post:hover { box-shadow: 0 6px 24px rgba(11,31,58,.08); }
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(16px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  .post-header { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+  .post-avatar {
+    width:44px; height:44px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:.9rem; color:#fff; flex-shrink:0;
+  }
+  .post-meta { flex:1; }
+  .post-author { font-weight:500; font-size:.92rem; }
+  .post-info { font-size:.76rem; color:var(--muted); margin-top:1px; }
+  .post-badge {
+    font-size:.7rem; padding:3px 10px; border-radius:20px;
+    font-weight:500;
+  }
+  .badge-cs { background:#eaf7f6; color:#0e8a82; }
+  .badge-career { background:#fff8e6; color:#b8860b; }
+  .badge-event { background:#f0f0ff; color:#5b5bd6; }
+  .badge-research { background:#fff0f5; color:#c0397a; }
+
+  .post-body { font-size:.91rem; line-height:1.65; color:#2a3b56; margin-bottom:16px; }
+  .post-body strong { color:var(--navy); }
+  .post-tags { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+  .tag {
+    font-size:.74rem; padding:4px 10px; border-radius:20px;
+    background:#f0f4ff; color:#3a5ab5; cursor:pointer;
+    transition: background .15s;
+  }
+  .tag:hover { background:#dde6ff; }
+
+  .post-image {
+    border-radius:10px; overflow:hidden; margin-bottom:14px;
+    background: linear-gradient(135deg, #e8f4f8, #d0eae9);
+    height:160px; display:flex; align-items:center; justify-content:center;
+    font-size:2.5rem;
+  }
+
+  .post-actions { display:flex; gap:4px; padding-top:12px; border-top:1px solid var(--border); }
+  .action-btn {
+    display:flex; align-items:center; gap:7px;
+    background:none; border:none; border-radius:8px;
+    padding:7px 12px; cursor:pointer; font-size:.82rem;
+    color:var(--muted); font-family:'DM Sans',sans-serif;
+    transition: background .15s, color .15s;
+  }
+  .action-btn:hover { background:#f0f4ff; color:var(--navy); }
+  .action-btn.liked { color: #e05573; }
+  .action-btn .icon { font-size:1rem; }
+
+  /* ─── RIGHT PANEL ─── */
+  .right-panel {
+    width: 260px; flex-shrink:0;
+    display:flex; flex-direction:column; gap:18px;
+  }
+  .panel-card {
+    background: var(--card-bg); border-radius:16px;
+    border:1px solid var(--border); padding:18px;
+  }
+  .panel-title {
+    font-family:'Fraunces',serif; font-size:.95rem;
+    font-weight:500; margin-bottom:14px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .panel-link { font-size:.76rem; color:var(--teal); cursor:pointer; font-family:'DM Sans',sans-serif; }
+
+  .opportunity {
+    display:flex; gap:12px; align-items:flex-start;
+    padding:10px 0; border-bottom:1px solid var(--border);
+  }
+  .opportunity:last-child { border-bottom:none; padding-bottom:0; }
+  .opp-logo {
+    width:36px; height:36px; border-radius:10px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.1rem; flex-shrink:0;
+  }
+  .opp-name { font-size:.85rem; font-weight:500; }
+  .opp-detail { font-size:.75rem; color:var(--muted); margin-top:2px; }
+  .opp-type {
+    font-size:.68rem; margin-top:4px; padding:2px 8px;
+    border-radius:20px; display:inline-block; font-weight:500;
+  }
+  .type-intern { background:#eaf7f6; color:#0e8a82; }
+  .type-ft { background:#fff8e6; color:#b8860b; }
+  .type-research { background:#fff0f5; color:#c0397a; }
+
+  .person {
+    display:flex; align-items:center; gap:10px;
+    padding:8px 0; border-bottom:1px solid var(--border);
+  }
+  .person:last-child { border-bottom:none; }
+  .person-avatar {
+    width:36px; height:36px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:.8rem; color:#fff; flex-shrink:0;
+  }
+  .person-name { font-size:.84rem; font-weight:500; }
+  .person-info { font-size:.73rem; color:var(--muted); }
+  .connect-btn {
+    margin-left:auto; background:none; border:1.5px solid var(--teal);
+    border-radius:8px; padding:4px 12px; cursor:pointer;
+    font-size:.74rem; color:var(--teal); font-family:'DM Sans',sans-serif;
+    transition: background .15s, color .15s;
+    white-space:nowrap;
+  }
+  .connect-btn:hover, .connect-btn.connected {
+    background:var(--teal); color:#fff;
+  }
+
+  .event-item {
+    display:flex; gap:12px; padding:10px 0;
+    border-bottom:1px solid var(--border);
+  }
+  .event-item:last-child { border-bottom:none; }
+  .event-date {
+    width:40px; height:42px; border-radius:10px;
+    background: linear-gradient(135deg, var(--navy), #153560);
+    display:flex; flex-direction:column; align-items:center;
+    justify-content:center; flex-shrink:0;
+  }
+  .ev-day { font-size:.8rem; font-weight:700; color:#fff; }
+  .ev-mon { font-size:.6rem; color:var(--muted); text-transform:uppercase; }
+  .ev-title { font-size:.84rem; font-weight:500; }
+  .ev-sub { font-size:.74rem; color:var(--muted); margin-top:2px; }
+
+  /* ─── TABS ─── */
+  .tab-bar {
+    display:flex; gap:4px;
+    background: var(--card-bg); border-radius:12px;
+    border:1px solid var(--border); padding:5px; width:fit-content;
+  }
+  .tab {
+    padding:7px 18px; border-radius:8px; cursor:pointer;
+    font-size:.84rem; color:var(--muted); border:none;
+    background:none; font-family:'DM Sans',sans-serif;
+    transition: background .15s, color .15s;
+  }
+  .tab.active { background:var(--navy); color:#fff; }
+
+  /* ─── SEARCH ─── */
+  .search-bar {
+    display:flex; align-items:center; gap:10px;
+    background: var(--card-bg); border:1.5px solid var(--border);
+    border-radius:12px; padding:0 14px; height:42px;
+    transition: border-color .18s;
+  }
+  .search-bar:focus-within { border-color:var(--teal); }
+  .search-bar input {
+    flex:1; border:none; outline:none;
+    font-family:'DM Sans',sans-serif; font-size:.88rem; color:var(--navy);
+    background:none;
+  }
+  .search-icon { color:var(--muted); font-size:1rem; }
+
+  /* ─── TOAST ─── */
+  .toast {
+    position:fixed; bottom:28px; right:28px;
+    background: var(--navy); color:#fff;
+    padding:12px 20px; border-radius:12px;
+    font-size:.86rem; display:flex; align-items:center; gap:10px;
+    box-shadow: 0 8px 32px rgba(11,31,58,.35);
+    transform: translateY(80px); opacity:0;
+    transition: transform .35s cubic-bezier(.34,1.56,.64,1), opacity .35s;
+    z-index:999;
+  }
+  .toast.show { transform:translateY(0); opacity:1; }
+  .toast-icon { font-size:1.2rem; }
+
+  /* ─── MODAL ─── */
+  .overlay {
+    position:fixed; inset:0; background:rgba(11,31,58,.55);
+    z-index:200; display:none; align-items:center; justify-content:center;
+    backdrop-filter: blur(3px);
+  }
+  .overlay.open { display:flex; }
+  .modal {
+    background: var(--card-bg); border-radius:20px;
+    width:90%; max-width:480px; padding:32px;
+    animation: scaleIn .3s cubic-bezier(.34,1.56,.64,1) both;
+  }
+  @keyframes scaleIn {
+    from { opacity:0; transform:scale(.88); }
+    to   { opacity:1; transform:scale(1); }
+  }
+  .modal-title {
+    font-family:'Fraunces',serif; font-size:1.3rem;
+    font-weight:500; margin-bottom:6px;
+  }
+  .modal-sub { font-size:.85rem; color:var(--muted); margin-bottom:22px; }
+  .form-group { margin-bottom:16px; }
+  .form-label { font-size:.82rem; font-weight:500; margin-bottom:6px; display:block; }
+  .form-input {
+    width:100%; border:1.5px solid var(--border); border-radius:10px;
+    padding:10px 14px; font-family:'DM Sans',sans-serif; font-size:.88rem;
+    outline:none; color:var(--navy); transition:border-color .18s;
+  }
+  .form-input:focus { border-color:var(--teal); }
+  .form-row { display:flex; gap:12px; }
+  .modal-btns { display:flex; gap:10px; justify-content:flex-end; margin-top:22px; }
+  .btn-ghost {
+    background:none; border:1.5px solid var(--border); border-radius:10px;
+    padding:9px 20px; cursor:pointer; font-family:'DM Sans',sans-serif;
+    font-size:.88rem; color:var(--muted);
+  }
+  .btn-primary {
+    background:var(--teal); color:#fff; border:none; border-radius:10px;
+    padding:9px 24px; cursor:pointer; font-family:'DM Sans',sans-serif;
+    font-size:.88rem; font-weight:500;
+    transition: background .18s;
+  }
+  .btn-primary:hover { background:#159990; }
+
+  /* ─── VERIFIED BADGE ─── */
+  .verified { color: var(--teal); font-size:.85rem; }
+
+  @media (max-width: 900px) {
+    aside { display:none; }
+    .right-panel { width:220px; }
+  }
+  @media (max-width:660px) {
+    .right-panel { display:none; }
+    .shell { padding:16px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── HEADER ─── -->
+<header>
+  <div class="logo">
+    <div class="logo-dot"></div>
+    College <span>Medla</span>
+  </div>
+  <nav>
+    <button class="active" onclick="setTab(this,'feed')">Home</button>
+    <button onclick="setTab(this,'network')">Network</button>
+    <button onclick="setTab(this,'careers')">Careers</button>
+    <button onclick="setTab(this,'projects')">Projects</button>
+    <button onclick="openModal()">+ Post</button>
+  </nav>
+  <div class="nav-avatar" title="My Profile">AS</div>
+</header>
+
+<!-- ─── SHELL ─── -->
+<div class="shell">
+
+  <!-- SIDEBAR -->
+  <aside>
+    <div class="profile-card">
+      <div class="profile-avatar">AS</div>
+      <div class="profile-name">Arjun Sharma <span class="verified">✓</span></div>
+      <div class="profile-role">CS Junior · MIT · Class of 2027</div>
+      <div class="profile-stats">
+        <div class="stat"><div class="stat-num">312</div><div class="stat-label">Connections</div></div>
+        <div class="stat"><div class="stat-num">28</div><div class="stat-label">Posts</div></div>
+        <div class="stat"><div class="stat-num">7</div><div class="stat-label">Projects</div></div>
+      </div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="snav-item active"><span class="snav-icon">🏠</span> Feed</div>
+      <div class="snav-item"><span class="snav-icon">💼</span> Career Hub <span class="snav-badge">4</span></div>
+      <div class="snav-item"><span class="snav-icon">🗂️</span> My Projects</div>
+      <div class="snav-item"><span class="snav-icon">🔔</span> Notifications <span class="snav-badge">9</span></div>
+      <div class="snav-item"><span class="snav-icon">💬</span> Messages</div>
+      <div class="snav-item"><span class="snav-icon">🎓</span> Faculty Zone</div>
+      <div class="snav-item"><span class="snav-icon">📅</span> Campus Events</div>
+      <div class="snav-item"><span class="snav-icon">⚙️</span> Settings</div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main>
+    <!-- Search + Tabs -->
+    <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+      <div class="search-bar" style="flex:1; min-width:180px;">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Search students, projects, jobs…" id="searchInput" oninput="filterPosts()"/>
+      </div>
+      <div class="tab-bar">
+        <button class="tab active" onclick="filterTab(this,'all')">All</button>
+        <button class="tab" onclick="filterTab(this,'cs')">CS</button>
+        <button class="tab" onclick="filterTab(this,'career')">Career</button>
+        <button class="tab" onclick="filterTab(this,'research')">Research</button>
+      </div>
+    </div>
+
+    <!-- Composer -->
+    <div class="composer">
+      <div class="composer-top">
+        <div class="comp-avatar">AS</div>
+        <textarea class="comp-input" id="composerText" placeholder="Share a project, ask a question, post an opportunity…" rows="2"></textarea>
+      </div>
+      <div class="composer-actions">
+        <button class="chip-btn">📎 Attach</button>
+        <button class="chip-btn">🏷️ Tag</button>
+        <button class="chip-btn">📅 Event</button>
+        <button class="post-btn" onclick="createPost()">Post</button>
+      </div>
+    </div>
+
+    <!-- Feed -->
+    <div id="feed"></div>
+  </main>
+
+  <!-- RIGHT PANEL -->
+  <div class="right-panel">
+
+    <!-- Opportunities -->
+    <div class="panel-card">
+      <div class="panel-title">
+        Career Picks <span class="panel-link">View all</span>
+      </div>
+      <div class="opportunity">
+        <div class="opp-logo" style="background:#e8f4ff;">🏦</div>
+        <div>
+          <div class="opp-name">Goldman Sachs</div>
+          <div class="opp-detail">Software Engineer Intern</div>
+          <span class="opp-type type-intern">Internship</span>
+        </div>
+      </div>
+      <div class="opportunity">
+        <div class="opp-logo" style="background:#fff0e8;">🔴</div>
+        <div>
+          <div class="opp-name">Netflix</div>
+          <div class="opp-detail">ML Research Intern</div>
+          <span class="opp-type type-research">Research</span>
+        </div>
+      </div>
+      <div class="opportunity">
+        <div class="opp-logo" style="background:#eaffea;">🟢</div>
+        <div>
+          <div class="opp-name">Spotify</div>
+          <div class="opp-detail">Data Analyst — Full Time</div>
+          <span class="opp-type type-ft">Full Time</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- People -->
+    <div class="panel-card">
+      <div class="panel-title">
+        People to Connect <span class="panel-link">More</span>
+      </div>
+      <div id="peopleList"></div>
+    </div>
+
+    <!-- Events -->
+    <div class="panel-card">
+      <div class="panel-title">Upcoming Events</div>
+      <div class="event-item">
+        <div class="event-date"><div class="ev-day">14</div><div class="ev-mon">Mar</div></div>
+        <div><div class="ev-title">Spring Career Fair</div><div class="ev-sub">Johnson Hall · 10 AM</div></div>
+      </div>
+      <div class="event-item">
+        <div class="event-date" style="background:linear-gradient(135deg,#0e6e69,#0a5550)"><div class="ev-day">18</div><div class="ev-mon">Mar</div></div>
+        <div><div class="ev-title">AI Hackathon 2026</div><div class="ev-sub">Online · 48 hrs</div></div>
+      </div>
+      <div class="event-item">
+        <div class="event-date" style="background:linear-gradient(135deg,#5b3fa0,#3d2870)"><div class="ev-day">22</div><div class="ev-mon">Mar</div></div>
+        <div><div class="ev-title">Faculty Research Expo</div><div class="ev-sub">Main Auditorium</div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-title">Share Something New</div>
+    <div class="modal-sub">Post updates, projects, or opportunities to your campus network.</div>
+    <div class="form-group">
+      <label class="form-label">Post Type</label>
+      <select class="form-input" id="modalType">
+        <option value="cs">CS / Tech</option>
+        <option value="career">Career</option>
+        <option value="research">Research</option>
+        <option value="event">Event</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Your Post</label>
+      <textarea class="form-input" id="modalText" rows="4" placeholder="What's on your mind?"></textarea>
+    </div>
+    <div class="form-row">
+      <div class="form-group" style="flex:1">
+        <label class="form-label">Tags (comma-separated)</label>
+        <input class="form-input" id="modalTags" placeholder="e.g. ML, Python, Internship"/>
+      </div>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn-primary" onclick="postFromModal()">Publish</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✅</span>
+  <span id="toastMsg">Posted successfully!</span>
+</div>
+
+<script>
+// ─── DATA ───
+const users = [
+  { name:'Priya Nair', role:'ECE · IIT Bombay', initials:'PN', color:'#c0397a' },
+  { name:'Liam Chen', role:'CS · Stanford', initials:'LC', color:'#5b5bd6' },
+  { name:'Sara Mensah', role:'Design · RISD', initials:'SM', color:'#b8860b' },
+  { name:'Rohan Kapoor', role:'MBA · Wharton', initials:'RK', color:'#1aada3' },
+];
+
+const BADGE = { cs:'badge-cs', career:'badge-career', event:'badge-event', research:'badge-research' };
+const BADGE_LABEL = { cs:'CS & Tech', career:'Career', event:'Event', research:'Research' };
+const COLORS = ['#1aada3','#5b5bd6','#c0397a','#b8860b','#0e8a82'];
+
+let posts = [
+  {
+    id:1, author:'Dr. Meera Pillai', role:'Professor · AI Lab', initials:'MP', color:'#5b5bd6',
+    type:'research', body:`Exciting news! Our lab's latest paper on <strong>Federated Learning for Privacy-Preserving Systems</strong> has been accepted at NeurIPS 2026. 🎉 Congratulations to all the student researchers involved. The preprint is now available — link in comments.`,
+    tags:['FederatedLearning','Privacy','NeurIPS2026'], time:'2 hours ago', likes:48, comments:12, liked:false
+  },
+  {
+    id:2, author:'Rahul Verma', role:'CS Senior · IIT Delhi · Open to Work', initials:'RV', color:'#1aada3',
+    type:'career', body:`Just accepted my summer internship offer at <strong>Google DeepMind, London</strong>! 🚀 Huge thanks to the College Medla community — the mock interview sessions and resume workshops genuinely made the difference. Happy to pay it forward and do mock interviews for anyone preparing!`,
+    tags:['GoogleDeepMind','Internship','CareerWin'], time:'5 hours ago', likes:134, comments:31, liked:false
+  },
+  {
+    id:3, author:'Anya Reddy', role:'2nd Year · Computer Science · BITS Pilani', initials:'AR', color:'#c0397a',
+    type:'cs', body:`Looking for a <strong>team for the upcoming MIT AI Hackathon</strong> (March 18–20). I'm building a mental-health companion chatbot using LLMs + RAG. Need a backend dev and a UI/UX designer. DM me if you're interested — prizes are $15k!`,
+    tags:['Hackathon','LLM','TeamUp','OpenSource'], time:'Yesterday', likes:22, comments:9, liked:false
+  },
+  {
+    id:4, author:'Prof. Alan Brooks', role:'Faculty · Dept. of Economics', initials:'AB', color:'#b8860b',
+    type:'event', body:`📣 Reminder: The <strong>Spring Interdisciplinary Research Symposium</strong> is on March 22nd. We have 40+ student projects across CS, Economics, and Life Sciences. Registration closes <strong>March 15</strong>. Faculty moderation ensures a safe and structured showcasing environment.`,
+    tags:['Symposium','Research','CampusEvent'], time:'2 days ago', likes:67, comments:5, liked:false
+  },
+];
+
+let activeTab = 'all';
+
+// ─── RENDER FEED ───
+function renderFeed(list) {
+  const feed = document.getElementById('feed');
+  if (!list.length) {
+    feed.innerHTML = `<div style="text-align:center;padding:48px;color:var(--muted);">No posts found.</div>`;
+    return;
+  }
+  feed.innerHTML = list.map((p,i) => `
+    <div class="post" id="post-${p.id}" style="animation-delay:${i*0.07}s">
+      <div class="post-header">
+        <div class="post-avatar" style="background:${p.color}">${p.initials}</div>
+        <div class="post-meta">
+          <div class="post-author">${p.author} <span class="verified">✓</span></div>
+          <div class="post-info">${p.role} · ${p.time}</div>
+        </div>
+        <span class="post-badge ${BADGE[p.type]}">${BADGE_LABEL[p.type]}</span>
+      </div>
+      <div class="post-body">${p.body}</div>
+      <div class="post-tags">${p.tags.map(t=>`<span class="tag">#${t}</span>`).join('')}</div>
+      <div class="post-actions">
+        <button class="action-btn ${p.liked?'liked':''}" onclick="toggleLike(${p.id})">
+          <span class="icon">${p.liked?'❤️':'🤍'}</span> ${p.likes}
+        </button>
+        <button class="action-btn" onclick="showToast('Comments coming soon!')">
+          <span class="icon">💬</span> ${p.comments}
+        </button>
+        <button class="action-btn" onclick="showToast('Post shared!')">
+          <span class="icon">↗️</span> Share
+        </button>
+        <button class="action-btn" style="margin-left:auto" onclick="showToast('Post saved!')">
+          <span class="icon">🔖</span> Save
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function getFiltered() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  return posts.filter(p => {
+    const matchTab = activeTab === 'all' || p.type === activeTab;
+    const matchSearch = !q || p.body.toLowerCase().includes(q) ||
+      p.author.toLowerCase().includes(q) ||
+      p.tags.some(t => t.toLowerCase().includes(q));
+    return matchTab && matchSearch;
+  });
+}
+
+function filterTab(btn, tab) {
+  activeTab = tab;
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderFeed(getFiltered());
+}
+
+function filterPosts() { renderFeed(getFiltered()); }
+
+function toggleLike(id) {
+  const p = posts.find(x => x.id === id);
+  if (!p) return;
+  p.liked = !p.liked;
+  p.likes += p.liked ? 1 : -1;
+  renderFeed(getFiltered());
+}
+
+// ─── PEOPLE LIST ───
+function renderPeople() {
+  document.getElementById('peopleList').innerHTML = users.map(u => `
+    <div class="person">
+      <div class="person-avatar" style="background:${u.color}">${u.initials}</div>
+      <div>
+        <div class="person-name">${u.name}</div>
+        <div class="person-info">${u.role}</div>
+      </div>
+      <button class="connect-btn" onclick="connectPerson(this)">Connect</button>
+    </div>
+  `).join('');
+}
+
+function connectPerson(btn) {
+  btn.textContent = btn.classList.contains('connected') ? 'Connect' : '✓ Connected';
+  btn.classList.toggle('connected');
+}
+
+// ─── COMPOSER ───
+function createPost() {
+  const text = document.getElementById('composerText').value.trim();
+  if (!text) { showToast('Write something first!'); return; }
+  addPost(text, 'cs', []);
+  document.getElementById('composerText').value = '';
+}
+
+function addPost(body, type, tags) {
+  posts.unshift({
+    id: Date.now(), author:'Arjun Sharma', role:'CS Junior · MIT', initials:'AS', color:'#1aada3',
+    type, body, tags, time:'Just now', likes:0, comments:0, liked:false
+  });
+  renderFeed(getFiltered());
+  showToast('Your post is live! 🎉');
+}
+
+// ─── MODAL ───
+function openModal() { document.getElementById('overlay').classList.add('open'); }
+function closeModal() { document.getElementById('overlay').classList.remove('open'); }
+function closeModalOutside(e) { if (e.target === document.getElementById('overlay')) closeModal(); }
+
+function postFromModal() {
+  const text = document.getElementById('modalText').value.trim();
+  if (!text) { showToast('Write something first!'); return; }
+  const type = document.getElementById('modalType').value;
+  const rawTags = document.getElementById('modalTags').value;
+  const tags = rawTags.split(',').map(t=>t.trim()).filter(Boolean);
+  addPost(text, type, tags);
+  document.getElementById('modalText').value = '';
+  document.getElementById('modalTags').value = '';
+  closeModal();
+}
+
+// ─── NAV TABS ───
+function setTab(btn, name) {
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ─── TOAST ───
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ─── INIT ───
+renderFeed(posts);
+renderPeople();
+</script>
+</body>
+</html>
